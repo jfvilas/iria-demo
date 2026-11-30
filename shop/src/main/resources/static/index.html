@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Coffee shop</title>
+    <style>
+        body { font-family: system-ui, sans-serif; margin: 0; background: #faf7f2; color: #2b2118; }
+        header { background: #3b2a1e; color: #fff; padding: 16px 24px; font-size: 20px; }
+        main { max-width: 880px; margin: 24px auto; padding: 0 16px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+        .card { background: #fff; border: 1px solid #e6ddd0; border-radius: 8px; padding: 16px; }
+        .price { font-weight: 600; margin: 8px 0; }
+        .stock { color: #7a6a5a; font-size: 13px; }
+        button { margin-top: 8px; padding: 6px 14px; border: 0; border-radius: 4px; background: #8a5a2b; color: #fff; cursor: pointer; }
+        #status { margin: 16px 0; padding: 12px; border-radius: 6px; display: none; }
+        #status.ok { display: block; background: #e7f4e4; }
+        #status.error { display: block; background: #fbe3e1; color: #8a1c12; font-family: monospace; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <header>☕ Coffee shop</header>
+    <main>
+        <div id="status"></div>
+        <div id="products" class="grid"></div>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>
