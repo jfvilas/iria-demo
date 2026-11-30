@@ -16,7 +16,7 @@ public class ProductRepository {
 
     public List<Product> findAll() {
         return jdbc.query(
-            "SELECT p.id, p.name, p.price, p.stock FROM product p ORDER BY p.id",
-            (rs, n) -> new Product(rs.getLong("id"), rs.getString("name"), rs.getBigDecimal("price"), rs.getInt("stock")));
+            "SELECT p.id, p.name, p.price, p.stock, p.discount_code FROM product p ORDER BY p.id",
+            (rs, n) -> new Product(rs.getLong("id"), rs.getString("name"), rs.getBigDecimal("price"), rs.getInt("stock"), rs.getString("discount_code")));
     }
 }

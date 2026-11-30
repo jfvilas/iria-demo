@@ -40,7 +40,7 @@ async function load() {
         const card = document.createElement('div')
         card.className = 'card'
         card.innerHTML = `<div>${p.name}</div><div class="price">${Number(p.price).toFixed(2)} €</div>`
-            + `<div class="stock">${p.stock > 0 ? 'In stock' : 'Out of stock'}</div>`
+            + `<div class="stock">${p.stock > 0 ? 'In stock' : 'Out of stock'}${p.discountCode ? ` · code ${p.discountCode}` : ''}</div>`
         const button = document.createElement('button')
         button.textContent = 'Buy'
         button.onclick = () => order(p.id)
