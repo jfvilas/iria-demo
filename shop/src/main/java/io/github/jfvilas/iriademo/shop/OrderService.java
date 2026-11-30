@@ -28,17 +28,23 @@ public class OrderService {
     }
 
     public long place(long productId, int quantity) {
-        try (Connection c = dataSource.getConnection()) {
+        try {
+            Connection c = dataSource.getConnection();
             c.setAutoCommit(false);
             int stock = lockStock(c, productId);
+            // fail fast: when there is no stock there is nothing to write, so no transaction to finish
             if (stock < quantity) {
-                c.rollback();
                 throw new OutOfStockException(productId, quantity, stock);
             }
-            long orderId = takeStock(c, productId, quantity);
-            c.commit();
-            log.info("order {} placed: product {} x{}", orderId, productId, quantity);
-            return orderId;
+            try {
+                long orderId = takeStock(c, productId, quantity);
+                c.commit();
+                log.info("order {} placed: product {} x{}", orderId, productId, quantity);
+                return orderId;
+            }
+            finally {
+                c.close();
+            }
         }
         catch (SQLException e) {
             throw new DataAccessResourceFailureException("could not place the order for product " + productId, e);
