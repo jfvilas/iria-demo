@@ -10,19 +10,24 @@ They are demos. None of this is meant for production.
 
 | Folder | What it is | What goes wrong |
 |---|---|---|
-| [`orders/`](orders/) | Go service with an internal settlement job that books orders every 20 s, with a discount per sales region | Version **v2** refactors how the discount is looked up and crashes with a `panic` on the first order of a region with no discount agreement. The pod ends in `CrashLoopBackOff` |
+| [`orders/`](orders/) | Go service with an internal settlement job that books orders every 20 s, with a discount per sales region | **v2** refactors how the discount is looked up and panics on the first order of a region with no discount agreement: `CrashLoopBackOff` |
+| [`shop/`](shop/) | A web shop on PostgreSQL: the page and its API in one Spring Boot application. Ready means the database and the catalogue answer | **shop-leak** does not give a connection back when an order is out of stock, and the pool runs dry. **shop-migration** reads a column nobody created. Besides, the database can go down, or the application can get a wrong password |
+| [`loggen/`](loggen/) | A log generator with two profiles, switched at run time from a ConfigMap | Profile `shop`: a database incident with one cause behind many lines. Profile `shop-scenarios`: a steady log whose messages change, stop, or come far more often |
 
 ## Versions are git tags
 
-Every version of an application is a **git tag** (`orders-v1`, `orders-v2`), and a version that brings a bug
-is **one commit on top of the good one**, so the difference between both is exactly the change that broke it.
+Every version of an application is a **git tag**, and a version that brings a bug is **one commit on top of the
+good one**, so the difference between both is exactly the change that broke it. The tags that carry a bug live
+on branches of their own (`demo/<tag>`); `main` keeps the healthy code.
 
 | Tag | Image | |
 |---|---|---|
 | `orders-v1` | `docker.io/jfvilasoutlook/iria-demo-orders:v1` | healthy |
 | `orders-v2` | `docker.io/jfvilasoutlook/iria-demo-orders:v2` | crashes 40 s after starting |
-
-The tags that carry a bug live on branches of their own (`demo/orders-v2`); `main` keeps the healthy code.
+| `shop-good` | `docker.io/jfvilasoutlook/iria-demo-shop:good` | healthy |
+| `shop-leak` | `docker.io/jfvilasoutlook/iria-demo-shop:leak` | leaks a connection on every out-of-stock order |
+| `shop-migration` | `docker.io/jfvilasoutlook/iria-demo-shop:migration` | reads `product.discount_code`, which does not exist |
+| `loggen-v1` | `docker.io/jfvilasoutlook/iria-demo-loggen:v1` | |
 
 ## Where the code comes from
 
@@ -34,7 +39,7 @@ two keys. A diagnosis can therefore open the source **at the exact revision that
 
 ```bash
 ./build.sh orders v1              # builds from the tag orders-v1 and pushes
-./build.sh orders v2 --no-push    # build only
+./build.sh shop leak --no-push    # builds from the tag shop-leak, without pushing
 ```
 
 The image is built from the content of the tag (`git archive`), never from the working tree.
