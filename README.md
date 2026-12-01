@@ -28,6 +28,7 @@ on branches of their own (`demo/<tag>`); `main` keeps the healthy code.
 | `shop-leak` | `docker.io/jfvilasoutlook/iria-demo-shop:leak` | leaks a connection on every out-of-stock order |
 | `shop-migration` | `docker.io/jfvilasoutlook/iria-demo-shop:migration` | reads `product.discount_code`, which does not exist |
 | `loggen-v1` | `docker.io/jfvilasoutlook/iria-demo-loggen:v1` | |
+| `loggen-v2` | `docker.io/jfvilasoutlook/iria-demo-loggen:v2` | profile `shop-scenarios` with more than a hundred different messages |
 
 ## Where the code comes from
 
