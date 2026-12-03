@@ -1,0 +1,43 @@
+# The GitOps demo of IRIA Demo: what this file says is what runs in the namespace iria-demo-gitops.
+# A small sync pod in that namespace (gitops-sync) reads this file from the branch main every 30 seconds and applies
+# it. To change what runs, change this file: a pull request, merged.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  labels:
+    app.kubernetes.io/managed-by: iria-demo
+    iria-demo/scenario: gitops
+    app: web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/managed-by: iria-demo
+        iria-demo/scenario: gitops
+        app: web
+    spec:
+      containers:
+        - name: web
+          image: docker.io/nginxinc/nginx-unprivileged:1.27-alpine
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            periodSeconds: 10
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              memory: 64Mi

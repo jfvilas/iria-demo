@@ -13,6 +13,7 @@ They are demos. None of this is meant for production.
 | [`orders/`](orders/) | Go service with an internal settlement job that books orders every 20 s, with a discount per sales region | **v2** refactors how the discount is looked up and panics on the first order of a region with no discount agreement: `CrashLoopBackOff` |
 | [`shop/`](shop/) | A web shop on PostgreSQL: the page and its API in one Spring Boot application. Ready means the database and the catalogue answer | **shop-leak** does not give a connection back when an order is out of stock, and the pool runs dry. **shop-migration** reads a column nobody created. Besides, the database can go down, or the application can get a wrong password |
 | [`loggen/`](loggen/) | A log generator with two profiles, switched at run time from a ConfigMap | Profile `shop`: a database incident with one cause behind many lines. Profile `shop-scenarios`: a steady log whose messages change, stop, or come far more often |
+| [`gitops/`](gitops/) | Not an application: [`web.yaml`](gitops/web.yaml), the Deployment the GitOps demo keeps in sync. A sync pod in the cluster applies it from `main` every 30 s | Nothing breaks: an AI bot proposes a change to this file as a **pull request** (scale `web`), a person merges it, and the cluster follows. A change made by hand in the cluster is undone at the next sync |
 
 ## Versions are git tags
 
