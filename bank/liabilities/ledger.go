@@ -38,13 +38,10 @@ func NewLedger(accounts []Account, loans []Loan) *Ledger {
 // Load books every loan against its account: what each customer owes.
 func (l *Ledger) Load() {
 	for _, loan := range l.loans {
-		account, ok := l.accounts[loan.AccountID]
-		if !ok {
-			log.Printf("loan %s skipped: account %s is closed", loan.ID, loan.AccountID)
-			continue
-		}
+		account := l.accounts[loan.AccountID]
 		account.Owed += loan.Principal - loan.Repaid
 	}
+	log.Printf("ledger: %d loans booked", len(l.loans))
 }
 
 // Outstanding is what all the customers owe.
