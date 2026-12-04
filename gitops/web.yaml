@@ -1,6 +1,7 @@
 # The GitOps demo of IRIA Demo: what this file says is what runs in the namespace iria-demo-gitops.
-# A small sync pod in that namespace (gitops-sync) reads this file from the branch main every 30 seconds and applies
-# it. To change what runs, change this file: a pull request, merged.
+# A small sync pod in that namespace (gitops-sync) reads this file from the branch master every 30 seconds and applies
+# it. To change what runs, change this file: a pull request, merged. Each demo leaves its own number of replicas here:
+# the next one changes it from whatever it says.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
