@@ -24,7 +24,11 @@ func env(name, fallback string) string {
 func main() {
 	profile := env("LOGGEN_PROFILE", "shop")
 	variant := env("LOGGEN_VARIANT", "v1")
-	logLine("INFO", fmt.Sprintf("loggen %s starting: profile %s, variant %s", version, profile, variant))
+	/*
+		No startup line (v3): a line written once per container is not in a baseline captured after the pod started,
+		so every rollout made Drift report it as new, and the A/B as only in the side that had just started.
+		The version is in the image (its tag and its revision label).
+	*/
 	control := startControl(env("LOGGEN_CONTROL", "loggen-control"))
 	rng := rand.New(rand.NewSource(time.Now().UnixNano()))
 
@@ -33,6 +37,8 @@ func main() {
 		runShop(control, rng)
 	case "shop-scenarios":
 		runShopScenarios(control, rng, variant)
+	case "ab":
+		runAb(rng, variant)
 	default:
 		logLine("ERROR", "unknown profile "+profile)
 		os.Exit(1)

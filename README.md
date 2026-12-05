@@ -12,7 +12,7 @@ They are demos. None of this is meant for production.
 |---|---|---|
 | [`orders/`](orders/) | Go service with an internal settlement job that books orders every 20 s, with a discount per sales region | **v2** refactors how the discount is looked up and panics on the first order of a region with no discount agreement: `CrashLoopBackOff` |
 | [`shop/`](shop/) | A web shop on PostgreSQL: the page and its API in one Spring Boot application. Ready means the database and the catalogue answer | **shop-leak** does not give a connection back when an order is out of stock, and the pool runs dry. **shop-migration** reads a column nobody created. Besides, the database can go down, or the application can get a wrong password |
-| [`loggen/`](loggen/) | A log generator with two profiles, switched at run time from a ConfigMap | Profile `shop`: a database incident with one cause behind many lines. Profile `shop-scenarios`: a steady log whose messages change, stop, or come far more often |
+| [`loggen/`](loggen/) | A log generator with three profiles; the first two are switched at run time from a ConfigMap | Profile `shop`: a database incident with one cause behind many lines. Profile `shop-scenarios`: a steady log whose messages change, stop, or come far more often. Profile `ab`: a stable version and its canary, which adds an error, drops a message and triples another |
 | [`bank/`](bank/) | Three Go microservices of a small bank: `login`, `position` and `liabilities` | **bank-v2** stops checking, in `liabilities`, that a loan's account is still open, and panics at start on the loan of a closed account: `CrashLoopBackOff` |
 | [`gitops/`](gitops/) | Not an application: [`web.yaml`](gitops/web.yaml), the Deployment the GitOps demo keeps in sync. A sync pod in the cluster applies it from `master` every 30 s | Nothing breaks: an AI bot proposes a change to this file as a **pull request** (scale `web`), a person merges it, and the cluster follows. A change made by hand in the cluster is undone at the next sync |
 
@@ -31,6 +31,7 @@ on branches of their own (`demo/<tag>`); `master` keeps the healthy code.
 | `shop-migration` | `docker.io/jfvilasoutlook/iria-demo-shop:migration` | reads `product.discount_code`, which does not exist |
 | `loggen-v1` | `docker.io/jfvilasoutlook/iria-demo-loggen:v1` | |
 | `loggen-v2` | `docker.io/jfvilasoutlook/iria-demo-loggen:v2` | profile `shop-scenarios` with more than a hundred different messages |
+| `loggen-v3` | `docker.io/jfvilasoutlook/iria-demo-loggen:v3` | profile `ab` (`LOGGEN_MESSAGES`, `LOGGEN_RATE`, variant `canary`); no startup line, which a baseline never has |
 | `bank-v1` | — (source only) | `login`, `position` and `liabilities`, healthy |
 | `bank-v2` | — (source only) | `liabilities` panics at start on the loan of a closed account |
 
