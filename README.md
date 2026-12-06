@@ -32,6 +32,7 @@ on branches of their own (`demo/<tag>`); `master` keeps the healthy code.
 | `loggen-v1` | `docker.io/jfvilasoutlook/iria-demo-loggen:v1` | |
 | `loggen-v2` | `docker.io/jfvilasoutlook/iria-demo-loggen:v2` | profile `shop-scenarios` with more than a hundred different messages |
 | `loggen-v3` | `docker.io/jfvilasoutlook/iria-demo-loggen:v3` | profile `ab` (`LOGGEN_MESSAGES`, `LOGGEN_RATE`, variant `canary`); no startup line, which a baseline never has |
+| `loggen-v4` | `docker.io/jfvilasoutlook/iria-demo-loggen:v4` | profile `ab` with 200 different messages, a rate with decimals and the canary's differences by variable (`LOGGEN_CANARY_ERROR_PCT`, `LOGGEN_CANARY_DROP`, `LOGGEN_CANARY_TRIPLE`) |
 | `bank-v1` | — (source only) | `login`, `position` and `liabilities`, healthy |
 | `bank-v2` | — (source only) | `liabilities` panics at start on the loan of a closed account |
 
