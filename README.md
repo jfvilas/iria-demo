@@ -15,6 +15,7 @@ They are demos. None of this is meant for production.
 | [`loggen/`](loggen/) | A log generator with three profiles; the first two are switched at run time from a ConfigMap | Profile `shop`: a database incident with one cause behind many lines. Profile `shop-scenarios`: a steady log whose messages change, stop, or come far more often. Profile `ab`: a stable version and its canary, which adds an error, drops a message and triples another |
 | [`bank/`](bank/) | Three Go microservices of a small bank: `login`, `position` and `liabilities` | **bank-v2** stops checking, in `liabilities`, that a loan's account is still open, and panics at start on the loan of a closed account: `CrashLoopBackOff` |
 | [`gitops/`](gitops/) | Not an application: [`web.yaml`](gitops/web.yaml), the Deployment the GitOps demo keeps in sync. A sync pod in the cluster applies it from `master` every 30 s | Nothing breaks: an AI bot proposes a change to this file as a **pull request** (scale `web`), a person merges it, and the cluster follows. A change made by hand in the cluster is undone at the next sync |
+| [`secrets/`](secrets/) | Not an application: the `pause` image (no OS, no packages, no CVE) with two private keys in its layers, made at build time and never committed | A secret scanner (Trivy) finds the two keys, and nothing else. 1 MB, so the scan takes seconds |
 
 ## Versions are git tags
 
@@ -35,6 +36,7 @@ on branches of their own (`demo/<tag>`); `master` keeps the healthy code.
 | `loggen-v4` | `docker.io/jfvilasoutlook/iria-demo-loggen:v4` | profile `ab` with 200 different messages, a rate with decimals and the canary's differences by variable (`LOGGEN_CANARY_ERROR_PCT`, `LOGGEN_CANARY_DROP`, `LOGGEN_CANARY_TRIPLE`) |
 | `bank-v1` | — (source only) | `login`, `position` and `liabilities`, healthy |
 | `bank-v2` | — (source only) | `liabilities` panics at start on the loan of a closed account |
+| `secrets-v1` | `docker.io/jfvilasoutlook/iria-demo-secrets:v1` | two private keys, `/app/config/id_rsa` and `/app/config/deploy-key.pem` |
 
 The `bank` tags have no image: the demo runs stand-ins of the three services and annotates their pods with the
 revision of the tag, so a diagnosis reads this code.
