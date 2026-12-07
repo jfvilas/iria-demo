@@ -1,0 +1,44 @@
+# The Argo CD demo of IRIA Demo: what this file says is what runs in the namespace iria-demo-argocd.
+# The scenario installs a minimal Argo CD there, with one Application (iria-demo-web) that syncs this folder from the
+# branch master every 30 seconds and heals any change made by hand. To change what runs, change this file: a pull
+# request, merged. Each demo leaves its own replicas and image here: the next one changes them from whatever they say.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  labels:
+    app.kubernetes.io/managed-by: iria-demo
+    iria-demo/scenario: argocd
+    app: web
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/managed-by: iria-demo
+        iria-demo/scenario: argocd
+        app: web
+    spec:
+      containers:
+        - name: web
+          image: docker.io/nginxinc/nginx-unprivileged:1.27-alpine
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            periodSeconds: 10
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              memory: 64Mi
