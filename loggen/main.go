@@ -39,6 +39,8 @@ func main() {
 		runShopScenarios(control, rng, variant)
 	case "ab":
 		runAb(rng, variant)
+	case "scale":
+		runScale(rng, variant)
 	default:
 		logLine("ERROR", "unknown profile "+profile)
 		os.Exit(1)
