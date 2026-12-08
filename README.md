@@ -36,6 +36,7 @@ on branches of their own (`demo/<tag>`); `master` keeps the healthy code.
 | `loggen-v3` | `docker.io/jfvilasoutlook/iria-demo-loggen:v3` | profile `ab` (`LOGGEN_MESSAGES`, `LOGGEN_RATE`, variant `canary`); no startup line, which a baseline never has |
 | `loggen-v4` | `docker.io/jfvilasoutlook/iria-demo-loggen:v4` | profile `ab` with 200 different messages, a rate with decimals and the canary's differences by variable (`LOGGEN_CANARY_ERROR_PCT`, `LOGGEN_CANARY_DROP`, `LOGGEN_CANARY_TRIPLE`) |
 | `loggen-v5` | `docker.io/jfvilasoutlook/iria-demo-loggen:v5` | profile `scale`: up to 5000 generated messages (`LOGGEN_MESSAGES`), each one a different template for a miner; every pod picks its rate at start between `LOGGEN_RATE_MIN` and `LOGGEN_RATE_MAX` (1 to 500 lines a second); the canary's differences as in v4 |
+| `loggen-v6` | `docker.io/jfvilasoutlook/iria-demo-loggen:v6` | profile `scale` with messages like a real log: 20 to 25 words and 100 to 200 characters, a sentence and up to five `key=value` fields; still one template each for a miner |
 | `bank-v1` | — (source only) | `login`, `position` and `liabilities`, healthy |
 | `bank-v2` | — (source only) | `liabilities` panics at start on the loan of a closed account |
 | `secrets-v1` | `docker.io/jfvilasoutlook/iria-demo-secrets:v1` | two private keys, `/app/config/id_rsa` and `/app/config/deploy-key.pem` |
